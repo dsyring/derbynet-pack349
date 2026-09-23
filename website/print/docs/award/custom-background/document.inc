@@ -9,7 +9,7 @@ class CustomAwardDocument extends PrintableAwardDocument {
     return array(
       'event_title' => array('type' => 'string',
                              'desc' => 'Event Title',
-                             'default' => 'The '.date('Y').' Pinewood Derby'),
+                             'default' => ''.date('Y').' Pinewood Derby'),
       'background' => array('type' => 'radio',
           'desc' => 'Background image of the award',
           'values' => $this->getBackgroundOptionValues()),
@@ -18,7 +18,7 @@ class CustomAwardDocument extends PrintableAwardDocument {
                             'default' => 'Cubmaster'),
       'signatory2' => array('type' => 'string',
                              'desc' => 'Second Signatory',
-                            'default' => 'Pinewood Derby Chair'),
+                            'default' => 'Committee Chair'),
       'logo' => array('type' => 'bool',
                       'desc' => 'Include logo in corner',
                       'default' => true),

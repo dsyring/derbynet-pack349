@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pack 349 Pinewood Derby</title>
+
+<!-- DerbyNet essentials -->
+<script type="text/javascript" src="js/jquery.js"></script>
+<?php require('inc/kiosk-poller.inc'); ?>
+<?php require('inc/stylesheet.inc'); ?>
+
+<!-- Google Fonts -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Russo+One&display=swap');
+
+/* Reset and base */
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #001f3f;
+    overflow: hidden;
+    font-family: 'Russo One', sans-serif;
+}
+
+/* Animated background stripes */
+.bg-stripes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 50px,
+            rgba(255, 255, 255, 0.03) 50px,
+            rgba(255, 255, 255, 0.03) 100px
+        );
+    transform: skewX(-20deg);
+    z-index: 1;
+}
+
+.spotlight {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 63, 135, 0.6) 0%, rgba(0,0,0,0.9) 70%);
+    z-index: 2;
+}
+
+/* Main container */
+.content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    border: 8px solid #FCD116; /* Gold border stays */
+    padding: 40px 60px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 50px rgba(252,209,22,0.3);
+    backdrop-filter: blur(5px);
+    animation: float 6s ease-in-out infinite;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    max-height: calc(100vh - 40px);
+    margin: 0 auto;
+}
+
+/* Flags */
+.flags {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.flag {
+    animation: wave 2s ease-in-out infinite alternate;
+}
+.flag:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+/* Text Styling */
+h2 {
+    font-family: 'Racing Sans One', cursive;
+    color: #ffffff; /* Changed to white */
+    font-size: 3rem;
+    text-shadow: 2px 2px 0px #003F87; /* Lightened shadow (was black) */
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 8rem;
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin: 10px 0;
+    background: linear-gradient(to bottom, #ffffff 0%, #e0e0e0 100%); /* Slightly lighter gradient */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(3px 3px 0px #3399ff); /* Lighter blue instead of dark blue */
+}
+
+.subtitle {
+    font-size: 2.5rem;
+    color: #ffffff; /* White subtitle */
+    letter-spacing: 5px;
+    margin-top: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Animations */
+@keyframes wave {
+    0% { transform: rotate(-10deg); }
+    100% { transform: rotate(10deg); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Checkered footer */
+.checkered-strip {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-image:
+        linear-gradient(45deg, #000 25%, transparent 25%),
+        linear-gradient(-45deg, #000 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #000 75%),
+        linear-gradient(-45deg, transparent 75%, #000 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+    background-color: white;
+    z-index: 5;
+}
+</style>
+</head>
+<body>
+
+<?php
+require_once('inc/banner.inc');
+make_banner('', /* back_button */ false);
+?>
+
+<!-- Background layers -->
+<div class="bg-stripes"></div>
+<div class="spotlight"></div>
+
+<!-- Main content -->
+<div class="content">
+    <div class="flags">
+        <div class="flag">🏁</div>
+        <div class="flag">🏁</div>
+    </div>
+    <h2>WELCOME TO</h2>
+    <h1>PACK 349</h1>
+    <div class="subtitle">Pinewood Derby</div>
+</div>
+
+<!-- Footer -->
+<div class="checkered-strip"></div>
+
+<?php require('inc/ajax-failure.inc'); ?>
+
+</body>
+</html>
