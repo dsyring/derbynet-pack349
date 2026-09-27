@@ -304,6 +304,36 @@ function on_ballot_depth_change(event) {
          });
 }
 
+function on_clear_votes_for_award(event) {
+  var awardid = $(event.target).attr('data-awardid');
+  var awardname = $(event.target).attr('data-awardname');
+  if (!confirm('Clear all votes already cast for "' + awardname + '"? This cannot be undone.')) {
+    return;
+  }
+  $.ajax('action.php',
+         {type: 'POST',
+          data: {action: 'votes.clear',
+                 awardid: awardid},
+          success: function(data) {
+            alert(data.nvotes + ' vote(s) cleared for "' + awardname + '".');
+          }
+         });
+}
+
+function on_clear_all_votes(event) {
+  if (!confirm('Clear ALL votes and voter records for EVERY award? This cannot be undone. ' +
+               'Use this to wipe test votes before a real event.')) {
+    return;
+  }
+  $.ajax('action.php',
+         {type: 'POST',
+          data: {action: 'votes.clear-all'},
+          success: function(data) {
+            alert(data.nvotes + ' vote(s) cleared across all awards.');
+          }
+         });
+}
+
 function update_ballot_awards(awards,data) {
   $("#ballot_modal_awards").empty();
   for (var i = 0; i < awards.length; ++i) {
@@ -324,7 +354,11 @@ function update_ballot_awards(awards,data) {
                 .append("<option>5</option>")
                 .append("<option>6</option>")
                 .val(awards[i]['ballot_depth'])
-                .on('change', on_ballot_depth_change)));
+                .on('change', on_ballot_depth_change))
+        .append($("<input type='button' class='clear_votes_button' value='Clear votes for this award'/>")
+                .attr('data-awardid', awards[i].awardid)
+                .attr('data-awardname', awards[i].awardname)
+                .on('click', on_clear_votes_for_award)));
   }
 }
 

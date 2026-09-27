@@ -168,10 +168,14 @@ foreach ($db->query($sql) as $rs) {
            onchange='on_ballot_password_change()'/>
   </div>
   
+  <div class="center-button-up block_buttons">
+    <input type="button" value="Clear all votes (every award)" onclick="on_clear_all_votes(event);"/>
+  </div>
+
   <div id="ballot_modal_awards">
   </div>
 
-  <p class="usage-hint">Removing an award from the ballot will clear any votes for that award, perhaps from testing.  The award can be immediately re-added to the ballot if desired.</p>
+  <p class="usage-hint">Removing an award from the ballot pauses voting on it but keeps any votes already cast -- the award can be re-added later without losing them. To deliberately discard votes (e.g. after a late car entry, or to clean up test votes), use the "Clear votes" button for that award, or "Clear all votes" above to wipe every award at once.</p>
   
   <input type="button" value="Close" onclick='close_modal($("#ballot_modal"));'/>
 </div>

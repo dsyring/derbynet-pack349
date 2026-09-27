@@ -80,10 +80,31 @@ function set_ballot_depth($awardid, $ballot_depth) {
     $stmt->execute(array(':ballotid' => $ballotid,
                          ':awardid' => $awardid,
                          ':ballot_depth' => $ballot_depth));
-  } else {
-    // Remove previously-cast votes when removing from ballot
-    $stmt = $db->prepare('DELETE FROM Votes WHERE awardid = :awardid');
-    $stmt->execute(array(':awardid' => $awardid));
   }
+  // Note: previously-cast votes for this award are intentionally left alone
+  // here, whether the award is being taken off the ballot or its depth is
+  // just being changed. Pausing/removing an award from the ballot (depth=0)
+  // does not imply the votes already cast for it should be discarded --
+  // e.g. an admin may be sequencing a live event through award categories
+  // one at a time, toggling each one off to move to the next. Existing votes
+  // simply sit inert (excluded from active balloting) and reappear correctly
+  // if the award is re-added to the ballot later. To deliberately discard
+  // votes for an award (e.g. after a late car entry changes the field, or to
+  // clean up test votes), use the explicit votes.clear / votes.clear-all
+  // actions instead, which the admin must trigger on purpose.
+}
+
+function clear_votes_for_award($awardid) {
+  global $db;
+  $stmt = $db->prepare('DELETE FROM Votes WHERE awardid = :awardid');
+  $stmt->execute(array(':awardid' => $awardid));
+  return $stmt->rowCount();
+}
+
+function clear_all_votes() {
+  global $db;
+  $vote_count = $db->exec('DELETE FROM Votes');
+  $db->exec('DELETE FROM Voters');
+  return $vote_count;
 }
 ?>
